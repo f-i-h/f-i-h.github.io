@@ -13,7 +13,7 @@ buildFuture = false
 [params]
   env = "production"
   author = "fih"
-  description = "Cryptography and CTF writeups by fih."
+  description = "ORA ORA"
   intro = "Writeups on cryptography and CTF challenges."
   mainSections = ["writeups", "posts"]
 
