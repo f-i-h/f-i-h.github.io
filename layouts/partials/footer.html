@@ -6,96 +6,85 @@
         {{- else }}
         <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
         {{- end }}
-        {{- print " · "}}
+    {{- end }}
+    {{- if .IsHome }}
+    <figure class="footer-quotes" aria-label="Quotes">
+      <blockquote class="footer-quote">
+        <p>“Life ain't fun if you don't laugh all your miseries away once in a while.”</p>
+        <footer>— AeroSol</footer>
+      </blockquote>
+      <blockquote class="footer-quote" hidden>
+        <p>“They don't know what they want until I tell them what they want”</p>
+        <footer>— 4nk1th</footer>
+      </blockquote>
+      <blockquote class="footer-quote" hidden>
+        <p>“Do not judge a book by its English”</p>
+        <footer>— ch4n7u</footer>
+      </blockquote>
+    </figure>
     {{- end }}
 
-    {{- with site.Params.footer.text }}
-        {{ . | markdownify }}
-        {{- print " · "}}
-    {{- end }}
-
-    <span>
-        Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+    <span>Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp;
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
 {{- end }}
 
-{{- if not site.Params.disableScrollToTop }}
-<a aria-label="scroll" class="top-link" id="top-link" style="visibility: visible; opacity: 1; padding: 0; background: transparent; transition: all 0.3s ease; width: auto; height: auto;">
-    <img id="scroll-img" src="{{ "images/screen_down.png" | relURL }}" alt="Scroll" style="width: 85px; height: auto; filter: drop-shadow(0 0 10px var(--accent));">
-</a>
-{{- end }}
+<button id="falcon" class="falcon" type="button" hidden
+    data-down="{{ "images/falcon-down.png" | relURL }}" data-up="{{ "images/falcon-up.png" | relURL }}"
+    aria-label="Scroll to bottom" title="Scroll to bottom">
+    <span class="falcon-ship"><img src="{{ "images/falcon-down.png" | relURL }}" alt="" width="25" height="34"></span>
+</button>
 
 {{- partial "extend_footer.html" . }}
 
-<script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        // Set the scroll position
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
-        }
-        
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
-    }
-</script>
-
-{{- if not site.Params.disableScrollToTop }}
-<script>
-    var mybutton = document.getElementById("top-link");
-    var scrollImg = document.getElementById("scroll-img");
-    var isAtBottom = false;
-
-    window.addEventListener('scroll', function () {
-        var scrollHeight = document.documentElement.scrollHeight;
-        var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-        var clientHeight = document.documentElement.clientHeight;
-        
-        // Check if we are near the bottom (within 50px)
-        if (scrollTop + clientHeight >= scrollHeight - 50) {
-            if (!isAtBottom) {
-                scrollImg.src = "{{ "images/screen_up.png" | relURL }}";
-                isAtBottom = true;
-            }
-        } else {
-            if (isAtBottom) {
-                scrollImg.src = "{{ "images/screen_down.png" | relURL }}";
-                isAtBottom = false;
-            }
-        }
-    });
-
-    mybutton.addEventListener("click", function(e) {
-        e.preventDefault();
-        if (isAtBottom) {
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-            // Scroll to bottom
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-        }
-    });
-</script>
-{{- end }}
+{{- $siteJS := resources.Get "js/site.js" | resources.Minify | resources.Fingerprint }}
+<script defer src="{{ $siteJS.RelPermalink }}" integrity="{{ $siteJS.Data.Integrity }}"></script>
 
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
 
+    const html = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let switching = false;
+
+    function applyTheme() {
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      localStorage.setItem("pref-theme", next);
+    }
+
+    btn.addEventListener("click", function () {
+      if (switching) return;
+      switching = true;
+
+      const rect = btn.getBoundingClientRect();
+      html.style.setProperty("--txp", (rect.left + rect.width / 2) + "px");
+      html.style.setProperty("--typ", (rect.top + rect.height / 2) + "px");
+
+      if (reduce || !document.startViewTransition) {
+        html.classList.add("theme-fade");
+        applyTheme();
+        window.clearTimeout(window.__themeFadeTimer);
+        window.__themeFadeTimer = window.setTimeout(function () {
+          html.classList.remove("theme-fade");
+          switching = false;
+        }, reduce ? 0 : 340);
+        return;
+      }
+
+      html.classList.add("theme-wave");
+      const transition = document.startViewTransition(applyTheme);
+      transition.finished.finally(function () {
+        html.classList.remove("theme-wave");
+        switching = false;
+      });
+    });
+  })();
 </script>
 {{- end }}
 
@@ -137,12 +126,9 @@
         if (container.classList.contains("highlight")) {
             container.appendChild(copybutton);
         } else if (container.parentNode.firstChild == container) {
-            // td containing LineNos
         } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
-            // table containing LineNos and code
             codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
         } else {
-            // code blocks not having highlight as parent class
             codeblock.parentNode.appendChild(copybutton);
         }
     });

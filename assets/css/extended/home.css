@@ -1,0 +1,302 @@
+.main:has(.home) { max-width: calc(var(--wide-width) + var(--gap) * 2); padding-top: 0; }
+body:has(.home) .site-nav,
+body:has(.home) .footer { max-width: calc(var(--wide-width) + var(--gap) * 2); }
+
+.home {
+  padding-top: 2.5rem;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  column-gap: 3rem;
+  align-items: start;
+}
+
+.home-main { min-width: 0; }
+.home-main .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.75rem;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.home-main .section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.home-aside {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.profile-card {
+  padding: 1.75rem 1.5rem 1.35rem;
+  text-align: center;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.profile-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-card-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 0.85rem;
+  border: 3px solid var(--theme);
+  box-shadow: 0 0 0 1px var(--border), 0 8px 18px -12px rgba(42, 37, 33, 0.35);
+}
+
+.profile-card-name {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.profile-card-role {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.profile-card-bio {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.profile-card-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.profile-card-stat-num {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.profile-card-stat-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.profile-card-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.profile-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.2rem;
+  font-size: 0.72rem;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--theme) 45%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  text-transform: capitalize;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.profile-card-link:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.profile-card-link svg { width: 17px; height: 17px; flex: none; }
+
+.profile-card-rss {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  border-bottom: 1px solid var(--tertiary);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.profile-card-rss:hover { color: var(--accent); border-color: var(--accent); }
+
+.feature {
+  --art-size: 150px;
+  position: relative;
+  display: block;
+  padding: 1.85rem 2rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.feature:hover,
+.feature:focus-within {
+  box-shadow: 0 20px 40px -16px rgba(42, 37, 33, 0.42);
+}
+
+:root[data-theme="dark"] .feature:hover,
+:root[data-theme="dark"] .feature:focus-within {
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+.feature-body {
+  min-width: 0;
+  max-width: 100%;
+  padding-right: calc(var(--art-size) + 1.5rem);
+}
+
+.feature-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.feature-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+}
+
+.feature-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.feature-date {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--secondary);
+}
+
+.feature-title {
+  margin-top: 0.8rem;
+  font-family: var(--font-text);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.feature-title a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.feature-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+.feature:hover .feature-title a,
+.feature:focus-within .feature-title a { color: var(--accent); }
+
+.feature-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--secondary);
+}
+
+.feature-art {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 0;
+  width: var(--art-size);
+  height: var(--art-size);
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.feature-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(100%);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.feature:hover .feature-art img,
+.feature:focus-within .feature-art img {
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .home-aside {
+    position: static;
+    margin: 2.5rem auto 0;
+    max-width: 24rem;
+  }
+  .home { padding-top: 1.75rem; }
+}
+
+@media (max-width: 600px) {
+  .feature { --art-size: 88px; padding: 1.5rem 1.25rem; }
+  .feature-body { padding-right: 6.25rem; }
+  .feature-title { font-size: 1.7rem; }
+  .feature-summary {
+    font-size: 0.94rem;
+    -webkit-line-clamp: 2;
+  }
+  .feature-art { right: 1rem; }
+}

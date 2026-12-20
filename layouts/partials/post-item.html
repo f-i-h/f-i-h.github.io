@@ -1,0 +1,21 @@
+<article class="post-item">
+  <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  <div class="post-item-body">
+    <h3 class="post-item-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- if .Draft }} <span class="post-item-draft">draft</span>{{ end }}
+    </h3>
+    {{- if ne (.Param "hideSummary") true }}
+    <p class="post-item-summary">
+      {{- with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 180 }}{{ end -}}
+    </p>
+    {{- end }}
+    {{- with .Params.tags }}
+    <ul class="post-item-tags">
+      {{- range . }}
+      <li><a href="{{ printf "tags/%s/" (. | urlize) | relURL }}">{{ . }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</article>

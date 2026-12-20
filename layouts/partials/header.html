@@ -1,0 +1,51 @@
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="site-name" href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
+      <span class="site-logo-wrap" aria-hidden="true">
+        <img class="site-logo" src="{{ "images/logo.png" | relURL }}" width="34" height="34" alt="">
+        <span class="logo-bubble logo-bubble-1"></span>
+        <span class="logo-bubble logo-bubble-2"></span>
+        <span class="logo-bubble logo-bubble-3"></span>
+      </span>
+      <span>{{ site.Title }}</span>
+    </a>
+
+    <ul class="site-menu">
+      {{- $currentPage := . }}
+      {{- range site.Menus.main }}
+      {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL)) | absLangURL }}
+      {{- $page_url := $currentPage.Permalink | absLangURL }}
+      {{- $active := false }}
+      {{- if eq $menu_item_url $page_url }}
+        {{- $active = true }}
+      {{- else if and (ne .URL "") (hasPrefix $page_url $menu_item_url) }}
+        {{- $active = true }}
+      {{- end }}
+      <li>
+        <a href="{{ .URL | absLangURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      </li>
+      {{- end }}
+    </ul>
+
+    {{- if (not site.Params.disableThemeToggle) }}
+    <button id="theme-toggle" accesskey="t" title="Toggle theme (Alt + T)" aria-label="Toggle theme">
+      <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+    {{- end }}
+  </nav>
+</header>

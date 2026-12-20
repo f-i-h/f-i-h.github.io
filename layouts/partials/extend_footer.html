@@ -1,5 +1,7 @@
-{{ partial "loading-screen.html" . }}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-<script src="{{ "js/custom.js" | relURL }}"></script>
-<script src="{{ "js/cursor.js" | relURL }}"></script>
-
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <img class="loader-art" src="{{ "images/loader.webp" | relURL }}" width="420" height="211" alt="">
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-label">Loading</p>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+{{- $isRecent := .Date.After (now.AddDate 0 -3 0) }}
+<article class="feature">
+  <div class="feature-body">
+    <div class="feature-meta">
+      {{- if $isRecent }}<span class="feature-label">Latest writeup</span>{{ end }}
+      <time class="feature-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </div>
+    <h2 class="feature-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- if ne (.Param "hideSummary") true }}
+    <p class="feature-summary">
+      {{- with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 220 }}{{ end -}}
+    </p>
+    {{- end }}
+  </div>
+  {{- with .Params.hover_image }}
+  <figure class="feature-art" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" width="220" height="220" loading="lazy" decoding="async">
+  </figure>
+  {{- end }}
+</article>

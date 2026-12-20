@@ -1,0 +1,26 @@
+{{- $count := len (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+<aside class="profile-card" aria-label="Profile">
+  <div class="profile-card-head">
+    <img class="profile-card-avatar" src="{{ "images/profile.jpg" | relURL }}" width="96" height="96" alt="{{ site.Params.author }}">
+    <p class="profile-card-name">{{ site.Params.author }}</p>
+    <p class="profile-card-role">My Crypto Archive</p>
+  </div>
+
+  <a class="profile-card-stat" href="{{ "writeups/" | relURL }}">
+    <span class="profile-card-stat-num">{{ $count }}</span>
+    <span class="profile-card-stat-label">{{ if eq $count 1 }}writeup{{ else }}writeups{{ end }}</span>
+  </a>
+
+  <div class="profile-card-links">
+    {{- range site.Params.socialIcons }}
+    {{- if ne .name "rss" }}
+    <a class="profile-card-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}">
+      {{- partial "svg.html" (dict "name" .name) }}
+      <span>{{ .name }}</span>
+    </a>
+    {{- end }}
+    {{- end }}
+  </div>
+
+  <a class="profile-card-rss" href="{{ "index.xml" | relURL }}">RSS feed</a>
+</aside>
