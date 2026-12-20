@@ -220,7 +220,7 @@
 
       wrap.classList.add('is-changing');
       window.setTimeout(swap, reduceMotion ? 0 : 220);
-    }, 180000);
+    }, 20000);
   }
 
   function init() { initLoader(); initFalcon(); initHeader(); initProgress(); initToc(); initCode(); initQuotes(); }
