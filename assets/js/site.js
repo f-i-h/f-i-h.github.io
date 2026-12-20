@@ -204,24 +204,7 @@
     });
   }
 
-  function initQuotes() {
-    var wrap = document.querySelector('.footer-quotes');
-    var quotes = wrap && wrap.querySelectorAll('.footer-quote');
-    if (!quotes || quotes.length < 2) return;
 
-    var index = 0;
-    window.setInterval(function () {
-      function swap() {
-        quotes[index].hidden = true;
-        index = (index + 1) % quotes.length;
-        quotes[index].hidden = false;
-        wrap.classList.remove('is-changing');
-      }
-
-      wrap.classList.add('is-changing');
-      window.setTimeout(swap, reduceMotion ? 0 : 220);
-    }, 20000);
-  }
 
   function init() { initLoader(); initFalcon(); initHeader(); initProgress(); initToc(); initCode(); initQuotes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
